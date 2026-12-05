@@ -323,58 +323,47 @@
     document.querySelectorAll("[data-supplement-video]").forEach((panel) => {
       const controls = panel.querySelector(".supplement-video-controls");
       const task = panel.querySelector("[data-supplement-task]");
-      const method = panel.querySelector("[data-supplement-method]");
-      const baseline = panel.querySelector("[data-supplement-baseline]");
-      const tonav = panel.querySelector("[data-supplement-tonav]");
-      const baselineLabel = panel.querySelector("[data-supplement-baseline-label]");
-      const playBoth = panel.querySelector("[data-supplement-play-both]");
-      const videos = [baseline, tonav];
+      const playAll = panel.querySelector("[data-supplement-play-all]");
+      const videos = [...panel.querySelectorAll("video[data-supplement-clip]")];
 
       function isPlaying() {
         return videos.some((video) => !video.paused && !video.ended);
       }
 
       function updatePlayButton() {
-        playBoth.textContent = isPlaying() ? "Pause both" : "Play both from start";
+        playAll.textContent = isPlaying() ? "Pause all" : "Play all from start";
       }
 
-      function pauseBoth() {
+      function pauseAll() {
         videos.forEach((video) => video.pause());
         updatePlayButton();
       }
 
-      function setClip(video, path, label) {
-        const source = `${path}.mp4`;
-        if (video.getAttribute("src") !== source) {
-          video.poster = `${path}.jpg`;
-          video.src = source;
-        }
-        video.setAttribute("aria-label", label);
-      }
-
       function updateClips() {
-        const tablePath = `static/videos/supplement/${panel.dataset.supplementVideo}`;
-        const directory = task ? `${tablePath}/${task.value}` : tablePath;
-        const taskLabel = task ? task.selectedOptions[0].text : "Close Drawer";
-        const methodLabel = method.selectedOptions[0].text;
+        const directory = `static/videos/supplement/${panel.dataset.supplementVideo}/${task.value}`;
+        const taskLabel = task.selectedOptions[0].text;
 
-        setClip(baseline, `${directory}/${method.value}`, `${taskLabel} — ${methodLabel}`);
-        setClip(tonav, `${directory}/tonav`, `${taskLabel} — TONAV (Ours)`);
-        baselineLabel.textContent = methodLabel;
+        videos.forEach((video) => {
+          const clipPath = `${directory}/${video.dataset.supplementClip}`;
+          const source = `${clipPath}.mp4`;
+          const methodLabel = video.closest("figure").querySelector("figcaption").textContent.trim();
+          if (video.getAttribute("src") !== source) {
+            video.poster = `${clipPath}.jpg`;
+            video.src = source;
+          }
+          video.setAttribute("aria-label", `${taskLabel} — ${methodLabel}`);
+        });
       }
 
-      controls.addEventListener("change", () => {
-        pauseBoth();
-        updateClips();
-      });
-
-      playBoth.addEventListener("click", async () => {
+      playAll.addEventListener("click", async () => {
         if (isPlaying()) {
-          pauseBoth();
+          pauseAll();
           return;
         }
 
-        videos.forEach((video) => { video.currentTime = 0; });
+        videos.forEach((video) => {
+          video.currentTime = 0;
+        });
         const playback = videos.map((video) => video.play());
         updatePlayButton();
         await Promise.allSettled(playback);
@@ -387,9 +376,15 @@
         video.addEventListener("ended", updatePlayButton);
       });
 
-      updateClips();
+      if (task) {
+        task.addEventListener("change", () => {
+          pauseAll();
+          updateClips();
+        });
+        updateClips();
+      }
       controls.hidden = false;
-      playBoth.hidden = false;
+      playAll.hidden = false;
     });
   }
 

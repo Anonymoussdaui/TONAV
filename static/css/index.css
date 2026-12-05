@@ -1177,20 +1177,20 @@ h3 {
   font-size: 0.8rem;
 }
 
-.supplement-play-both {
+.supplement-play-all {
   min-width: 144px;
   min-height: 40px;
   justify-content: center;
   font-size: 0.8rem;
 }
 
-.supplement-play-both:hover {
+.supplement-play-all:hover {
   background: var(--paper);
 }
 
-.supplement-video-pair {
+.supplement-video-grid {
   display: grid;
-  gap: 12px;
+  gap: 16px 12px;
 }
 
 .supplement-clip {
@@ -1206,7 +1206,7 @@ h3 {
   line-height: 1.4;
 }
 
-.supplement-clip figcaption:not([data-supplement-baseline-label]) {
+.supplement-clip--tonav figcaption {
   color: var(--blue-deep);
 }
 
@@ -1219,7 +1219,7 @@ h3 {
 }
 
 @container supplement-video (min-width: 680px) {
-  .supplement-video-pair {
+  .supplement-video-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
