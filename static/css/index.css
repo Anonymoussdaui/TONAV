@@ -1042,6 +1042,14 @@ h3 {
   color: #142745;
 }
 
+.supplement-section.content-section {
+  padding-top: clamp(44px, 4vw, 58px);
+}
+
+.supplement-section .section-heading {
+  margin-bottom: 28px;
+}
+
 .supplement-section > .page-shell {
   --page: 1500px;
 }

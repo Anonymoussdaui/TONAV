@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css?v=20261205-4">
+  <link rel="stylesheet" href="static/css/index.css?v=20261205-5">
   <script src="static/js/index.js?v=20261205-3" defer></script>
 </head>
 
@@ -477,7 +477,7 @@
               </div>
             </div>
             <div class="supplement-video-panel" data-supplement-video="table-ii" role="group" aria-label="Table II video comparison">
-              <p class="supplement-video-heading">Video comparison</p>
+              <p class="supplement-video-heading">Compare 4 methods</p>
               <div class="supplement-video-controls" hidden>
                 <label>
                   Task
@@ -588,7 +588,7 @@
               </div>
             </div>
             <div class="supplement-video-panel" data-supplement-video="table-iv" role="group" aria-label="Table IV video comparison">
-              <p class="supplement-video-heading">Video comparison</p>
+              <p class="supplement-video-heading">Compare 3 methods</p>
               <div class="supplement-video-controls" hidden>
                 <button class="sync-button supplement-play-all" data-supplement-play-all type="button" hidden>Play all from start</button>
               </div>
@@ -701,7 +701,7 @@
               </div>
             </div>
             <div class="supplement-video-panel" data-supplement-video="table-v" role="group" aria-label="Table V video comparison">
-              <p class="supplement-video-heading">Video comparison</p>
+              <p class="supplement-video-heading">Compare 5 methods</p>
               <div class="supplement-video-controls" hidden>
                 <button class="sync-button supplement-play-all" data-supplement-play-all type="button" hidden>Play all from start</button>
               </div>
@@ -730,7 +730,7 @@
             </div>
           </article>
 
-          <article class="media-card supplement-study" aria-labelledby="supplement-table-vii-title">
+          <article class="media-card supplement-study" id="supplement-table-vii" aria-labelledby="supplement-table-vii-title">
             <div class="supplement-results">
               <h3 class="supplement-study-title" id="supplement-table-vii-title">Table VII — Independent end-to-end comparison</h3>
               <figure class="supplement-figure">
@@ -869,32 +869,35 @@
               </div>
             </div>
             <div class="supplement-video-panel" data-supplement-video="table-vii" role="group" aria-label="Table VII video comparison">
-              <p class="supplement-video-heading">Video comparison</p>
+              <p class="supplement-video-heading">Compare 3 methods</p>
               <div class="supplement-video-controls" hidden>
                 <label>
                   Task
                   <select data-supplement-task>
-                    <option value="laptop" selected>Close Laptop</option>
+                    <option value="drawer">Close Drawer</option>
+                    <option value="lamp">Turn On Lamp</option>
+                    <option value="toilet-lid">Lower Toilet Lid</option>
+                    <option value="laptop">Close Laptop</option>
                     <option value="microwave">Close Microwave</option>
                   </select>
                 </label>
                 <button class="sync-button supplement-play-all" data-supplement-play-all type="button" hidden>Play all from start</button>
               </div>
+              <p class="supplement-video-note">Video labels follow the supplied filenames. The supplied TONAV recordings for Close Drawer and Turn On Lamp display an ACT label. For Turn On Lamp, the ACT clip shows 2/10 on screen and Table VII reports 3/10.</p>
               <div class="supplement-video-grid">
                 <figure class="supplement-clip supplement-clip--tonav">
                   <figcaption>TONAV (Ours)</figcaption>
-                  <video data-supplement-clip="tonav" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/tonav.jpg" src="static/videos/supplement/table-vii/laptop/tonav.mp4" aria-label="Close Laptop — TONAV (Ours)"></video>
+                  <video data-supplement-clip="tonav" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/drawer/tonav.jpg" src="static/videos/supplement/table-vii/drawer/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
                 </figure>
                 <figure class="supplement-clip">
                   <figcaption>ACT</figcaption>
-                  <video data-supplement-clip="act" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/act.jpg" src="static/videos/supplement/table-vii/laptop/act.mp4" aria-label="Close Laptop — ACT"></video>
+                  <video data-supplement-clip="act" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/drawer/act.jpg" src="static/videos/supplement/table-vii/drawer/act.mp4" aria-label="Close Drawer — ACT"></video>
                 </figure>
                 <figure class="supplement-clip">
                   <figcaption>DP</figcaption>
-                  <video data-supplement-clip="dp" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/dp.jpg" src="static/videos/supplement/table-vii/laptop/dp.mp4" aria-label="Close Laptop — DP"></video>
+                  <video data-supplement-clip="dp" controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/drawer/dp.jpg" src="static/videos/supplement/table-vii/drawer/dp.mp4" aria-label="Close Drawer — DP"></video>
                 </figure>
               </div>
-              <p class="supplement-video-note">Video demonstrations are available for Close Laptop and Close Microwave.</p>
             </div>
           </article>
         </div>
