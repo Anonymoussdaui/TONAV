@@ -1042,6 +1042,10 @@ h3 {
   color: #142745;
 }
 
+.supplement-section > .page-shell {
+  --page: 1500px;
+}
+
 .supplement-list {
   display: grid;
   gap: 24px;
@@ -1049,10 +1053,10 @@ h3 {
 
 .supplement-study {
   display: grid;
-  grid-template-columns: minmax(0, 1.92fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
   align-items: start;
-  gap: 24px;
-  padding: clamp(16px, 2vw, 26px);
+  gap: 20px;
+  padding: clamp(16px, 1.6vw, 24px);
 }
 
 .supplement-results {
@@ -1078,6 +1082,12 @@ h3 {
   min-width: var(--image-min-width, 575px);
   aspect-ratio: var(--crop-width) / var(--crop-height);
   overflow: hidden;
+}
+
+@media (min-width: 901px) {
+  .supplement-figure-crop {
+    min-width: 0;
+  }
 }
 
 .supplement-figure-crop img {
@@ -1120,6 +1130,7 @@ h3 {
 }
 
 .supplement-video-panel {
+  container: supplement-video / inline-size;
   display: grid;
   gap: 12px;
   min-width: 0;
@@ -1138,14 +1149,16 @@ h3 {
 .supplement-video-controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: end;
   gap: 8px 10px;
 }
 
 .supplement-video-controls label {
   display: grid;
-  flex: 1 1 125px;
+  flex: 1 1 130px;
   gap: 4px;
   min-width: 0;
+  max-width: 290px;
   color: var(--ink-soft);
   font-size: 0.75rem;
   font-weight: 650;
@@ -1164,12 +1177,51 @@ h3 {
   font-size: 0.8rem;
 }
 
-.supplement-video-panel video {
+.supplement-play-both {
+  min-width: 144px;
+  min-height: 40px;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.supplement-play-both:hover {
+  background: var(--paper);
+}
+
+.supplement-video-pair {
+  display: grid;
+  gap: 12px;
+}
+
+.supplement-clip {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.supplement-clip figcaption {
+  color: var(--ink-soft);
+  font-size: 0.81rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.supplement-clip figcaption:not([data-supplement-baseline-label]) {
+  color: var(--blue-deep);
+}
+
+.supplement-clip video {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   background: #0b1426;
   object-fit: contain;
+}
+
+@container supplement-video (min-width: 680px) {
+  .supplement-video-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 footer {

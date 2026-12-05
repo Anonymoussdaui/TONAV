@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css?v=20261205-2">
-  <script src="static/js/index.js?v=20261205-1" defer></script>
+  <link rel="stylesheet" href="static/css/index.css?v=20261205-3">
+  <script src="static/js/index.js?v=20261205-2" defer></script>
 </head>
 
 <body>
@@ -476,8 +476,8 @@
                 </table>
               </div>
             </div>
-            <div class="supplement-video-panel" data-supplement-video="table-ii" role="group" aria-label="Table II experiment video">
-              <p class="supplement-video-heading">Experiment video</p>
+            <div class="supplement-video-panel" data-supplement-video="table-ii" role="group" aria-label="Table II video comparison">
+              <p class="supplement-video-heading">Video comparison</p>
               <div class="supplement-video-controls" hidden>
                 <label>
                   Task
@@ -490,16 +490,25 @@
                   </select>
                 </label>
                 <label>
-                  Method
+                  Baseline method
                   <select data-supplement-method>
-                    <option value="without-pp-cot-and-aam">w/o PP-CoT &amp; AAM</option>
+                    <option value="without-pp-cot-and-aam" selected>w/o PP-CoT &amp; AAM</option>
                     <option value="without-aam">w/o AAM</option>
                     <option value="without-pp-cot">w/o PP-CoT</option>
-                    <option value="tonav" selected>TONAV (Ours)</option>
                   </select>
                 </label>
+                <button class="sync-button supplement-play-both" data-supplement-play-both type="button" hidden>Play both from start</button>
               </div>
-              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-ii/drawer/tonav.jpg" src="static/videos/supplement/table-ii/drawer/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+              <div class="supplement-video-pair">
+                <figure class="supplement-clip">
+                  <figcaption data-supplement-baseline-label>w/o PP-CoT &amp; AAM</figcaption>
+                  <video data-supplement-baseline controls muted playsinline preload="none" poster="static/videos/supplement/table-ii/drawer/without-pp-cot-and-aam.jpg" src="static/videos/supplement/table-ii/drawer/without-pp-cot-and-aam.mp4" aria-label="Close Drawer — w/o PP-CoT &amp; AAM"></video>
+                </figure>
+                <figure class="supplement-clip">
+                  <figcaption>TONAV (Ours)</figcaption>
+                  <video data-supplement-tonav controls muted playsinline preload="none" poster="static/videos/supplement/table-ii/drawer/tonav.jpg" src="static/videos/supplement/table-ii/drawer/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+                </figure>
+              </div>
               <p class="supplement-video-note">Video selections follow the supplied filenames. Some on-screen success counters and the two laptop ablation labels differ from Table II.</p>
             </div>
           </article>
@@ -578,19 +587,28 @@
                 </table>
               </div>
             </div>
-            <div class="supplement-video-panel" data-supplement-video="table-iv" role="group" aria-label="Table IV experiment video">
-              <p class="supplement-video-heading">Experiment video</p>
+            <div class="supplement-video-panel" data-supplement-video="table-iv" role="group" aria-label="Table IV video comparison">
+              <p class="supplement-video-heading">Video comparison</p>
               <div class="supplement-video-controls" hidden>
                 <label>
-                  Controller
+                  Baseline controller
                   <select data-supplement-method>
-                    <option value="position-only">Position-only</option>
+                    <option value="position-only" selected>Position-only</option>
                     <option value="position-damping">Position + Damping</option>
-                    <option value="tonav" selected>TONAV (Ours)</option>
                   </select>
                 </label>
+                <button class="sync-button supplement-play-both" data-supplement-play-both type="button" hidden>Play both from start</button>
               </div>
-              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-iv/tonav.jpg" src="static/videos/supplement/table-iv/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+              <div class="supplement-video-pair">
+                <figure class="supplement-clip">
+                  <figcaption data-supplement-baseline-label>Position-only</figcaption>
+                  <video data-supplement-baseline controls muted playsinline preload="none" poster="static/videos/supplement/table-iv/position-only.jpg" src="static/videos/supplement/table-iv/position-only.mp4" aria-label="Close Drawer — Position-only"></video>
+                </figure>
+                <figure class="supplement-clip">
+                  <figcaption>TONAV (Ours)</figcaption>
+                  <video data-supplement-tonav controls muted playsinline preload="none" poster="static/videos/supplement/table-iv/tonav.jpg" src="static/videos/supplement/table-iv/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+                </figure>
+              </div>
             </div>
           </article>
 
@@ -685,21 +703,30 @@
                 </table>
               </div>
             </div>
-            <div class="supplement-video-panel" data-supplement-video="table-v" role="group" aria-label="Table V experiment video">
-              <p class="supplement-video-heading">Experiment video</p>
+            <div class="supplement-video-panel" data-supplement-video="table-v" role="group" aria-label="Table V video comparison">
+              <p class="supplement-video-heading">Video comparison</p>
               <div class="supplement-video-controls" hidden>
                 <label>
-                  Method
+                  Baseline method
                   <select data-supplement-method>
-                    <option value="position-only-loss">Position-only Loss</option>
+                    <option value="position-only-loss" selected>Position-only Loss</option>
                     <option value="smoothed-act">Smoothed ACT</option>
                     <option value="position-velocity-loss">Position + Velocity Loss</option>
                     <option value="without-smoothing">w/o Smoothing</option>
-                    <option value="tonav" selected>TONAV (Ours)</option>
                   </select>
                 </label>
+                <button class="sync-button supplement-play-both" data-supplement-play-both type="button" hidden>Play both from start</button>
               </div>
-              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-v/tonav.jpg" src="static/videos/supplement/table-v/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+              <div class="supplement-video-pair">
+                <figure class="supplement-clip">
+                  <figcaption data-supplement-baseline-label>Position-only Loss</figcaption>
+                  <video data-supplement-baseline controls muted playsinline preload="none" poster="static/videos/supplement/table-v/position-only-loss.jpg" src="static/videos/supplement/table-v/position-only-loss.mp4" aria-label="Close Drawer — Position-only Loss"></video>
+                </figure>
+                <figure class="supplement-clip">
+                  <figcaption>TONAV (Ours)</figcaption>
+                  <video data-supplement-tonav controls muted playsinline preload="none" poster="static/videos/supplement/table-v/tonav.jpg" src="static/videos/supplement/table-v/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+                </figure>
+              </div>
             </div>
           </article>
 
@@ -841,8 +868,8 @@
                 </table>
               </div>
             </div>
-            <div class="supplement-video-panel" data-supplement-video="table-vii" role="group" aria-label="Table VII experiment video">
-              <p class="supplement-video-heading">Experiment video</p>
+            <div class="supplement-video-panel" data-supplement-video="table-vii" role="group" aria-label="Table VII video comparison">
+              <p class="supplement-video-heading">Video comparison</p>
               <div class="supplement-video-controls" hidden>
                 <label>
                   Task
@@ -852,15 +879,24 @@
                   </select>
                 </label>
                 <label>
-                  Method
+                  Baseline method
                   <select data-supplement-method>
-                    <option value="act">ACT</option>
+                    <option value="act" selected>ACT</option>
                     <option value="dp">DP</option>
-                    <option value="tonav" selected>TONAV (Ours)</option>
                   </select>
                 </label>
+                <button class="sync-button supplement-play-both" data-supplement-play-both type="button" hidden>Play both from start</button>
               </div>
-              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/tonav.jpg" src="static/videos/supplement/table-vii/laptop/tonav.mp4" aria-label="Close Laptop — TONAV (Ours)"></video>
+              <div class="supplement-video-pair">
+                <figure class="supplement-clip">
+                  <figcaption data-supplement-baseline-label>ACT</figcaption>
+                  <video data-supplement-baseline controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/act.jpg" src="static/videos/supplement/table-vii/laptop/act.mp4" aria-label="Close Laptop — ACT"></video>
+                </figure>
+                <figure class="supplement-clip">
+                  <figcaption>TONAV (Ours)</figcaption>
+                  <video data-supplement-tonav controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/tonav.jpg" src="static/videos/supplement/table-vii/laptop/tonav.mp4" aria-label="Close Laptop — TONAV (Ours)"></video>
+                </figure>
+              </div>
               <p class="supplement-video-note">Video demonstrations are available for Close Laptop and Close Microwave.</p>
             </div>
           </article>
