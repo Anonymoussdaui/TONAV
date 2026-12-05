@@ -319,8 +319,31 @@
     updateMode();
   }
 
+  function setupSupplementVideos() {
+    document.querySelectorAll("[data-supplement-video]").forEach((panel) => {
+      const video = panel.querySelector("video");
+      const controls = panel.querySelector(".supplement-video-controls");
+      const task = panel.querySelector("[data-supplement-task]");
+      const method = panel.querySelector("[data-supplement-method]");
+
+      controls.hidden = false;
+      controls.addEventListener("change", () => {
+        const directory = task ? `${panel.dataset.supplementVideo}/${task.value}` : panel.dataset.supplementVideo;
+        const path = `static/videos/supplement/${directory}/${method.value}`;
+        const taskLabel = task ? task.selectedOptions[0].text : "Close Drawer";
+        const methodLabel = method.selectedOptions[0].text;
+
+        video.pause();
+        video.poster = `${path}.jpg`;
+        video.src = `${path}.mp4`;
+        video.setAttribute("aria-label", `${taskLabel} — ${methodLabel}`);
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupWorksMenu();
     setupExperimentBrowser();
+    setupSupplementVideos();
   });
 })();

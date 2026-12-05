@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css?v=20260821-1">
-  <script src="static/js/index.js?v=20260821-3" defer></script>
+  <link rel="stylesheet" href="static/css/index.css?v=20261205-2">
+  <script src="static/js/index.js?v=20261205-1" defer></script>
 </head>
 
 <body>
@@ -32,6 +32,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#framework">Framework</a>
         <a href="#experiments">Experiments</a>
+        <a class="nav-supplement" href="#supplementary-experiments">Supplementary Experiments</a>
       </div>
       <button class="works-trigger" type="button" aria-expanded="false" aria-controls="works-menu">
         More works
@@ -379,15 +380,490 @@
       </div>
     </section>
 
-    <section class="content-section soft-section citation-section" id="citation">
+    <section class="content-section soft-section supplement-section" id="supplementary-experiments" aria-labelledby="supplementary-experiments-title">
       <div class="page-shell">
         <div class="section-heading">
-          <p>Reference</p>
-          <h2>BibTeX</h2>
+          <h2 id="supplementary-experiments-title">Supplementary Experiments</h2>
         </div>
-        <div class="citation-pending">
-          <span aria-hidden="true">i</span>
-          <p>BibTeX metadata has not been provided.</p>
+        <div class="supplement-list">
+          <article class="media-card supplement-study" aria-labelledby="supplement-table-ii-title">
+            <div class="supplement-results">
+              <h3 class="supplement-study-title" id="supplement-table-ii-title">Table II — PP-CoT and AAM ablation</h3>
+              <figure class="supplement-figure">
+                <div class="supplement-figure-scroll" tabindex="0" role="region" aria-label="Scrollable image of Table II">
+                  <div class="supplement-figure-crop" style="--source-width: 1134; --crop-x: 29; --crop-y: 376; --crop-width: 1077; --crop-height: 177">
+                    <img src="static/images/supplement/table-ii.jpg" alt="" width="1134" height="579" loading="lazy">
+                  </div>
+                </div>
+                <figcaption>
+                  <p id="supplement-table-ii-note">Each task was tested over 10 trials. Successful completion by teleoperating the follower arm after navigation verifies manipulation readiness. The overall success rate is reported with a Wilson 95% confidence interval (CI).</p>
+                  <a class="supplement-figure-link" href="static/images/supplement/table-ii.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Table II image">Full-size table <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <div class="supplement-table-data">
+                <table aria-labelledby="supplement-table-ii-title" aria-describedby="supplement-table-ii-note">
+                  <colgroup span="3"></colgroup>
+                  <colgroup span="5"></colgroup>
+                  <colgroup span="2"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowspan="2">Method</th>
+                      <th scope="col" rowspan="2">PP-CoT</th>
+                      <th scope="col" rowspan="2">AAM</th>
+                      <th scope="colgroup" colspan="5">Navigation Success Rates</th>
+                      <th scope="colgroup" colspan="2">Overall</th>
+                    </tr>
+                    <tr>
+                      <th scope="col">Drawer</th>
+                      <th scope="col">Lamp</th>
+                      <th scope="col">Toilet Lid</th>
+                      <th scope="col">Laptop</th>
+                      <th scope="col">Microwave</th>
+                      <th scope="col"><abbr title="Success rate">SR</abbr></th>
+                      <th scope="col">95% CI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">w/o PP-CoT &amp; AAM</th>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>0/10</td>
+                      <td>0/10</td>
+                      <td>0/10</td>
+                      <td>3/10</td>
+                      <td>2/10</td>
+                      <td>10.00%</td>
+                      <td>[4.35%, 21.36%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">w/o AAM</th>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>2/10</td>
+                      <td>0/10</td>
+                      <td>0/10</td>
+                      <td>1/10</td>
+                      <td>4/10</td>
+                      <td>18.00%</td>
+                      <td>[9.77%, 30.80%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">w/o PP-CoT</th>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>1/10</td>
+                      <td>3/10</td>
+                      <td>1/10</td>
+                      <td>3/10</td>
+                      <td>6/10</td>
+                      <td>28.00%</td>
+                      <td>[17.47%, 41.67%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">TONAV (Ours)</th>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>8/10</td>
+                      <td>6/10</td>
+                      <td>8/10</td>
+                      <td>8/10</td>
+                      <td>8/10</td>
+                      <td>76.00%</td>
+                      <td>[62.59%, 85.70%]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="supplement-video-panel" data-supplement-video="table-ii" role="group" aria-label="Table II experiment video">
+              <p class="supplement-video-heading">Experiment video</p>
+              <div class="supplement-video-controls" hidden>
+                <label>
+                  Task
+                  <select data-supplement-task>
+                    <option value="drawer" selected>Close Drawer</option>
+                    <option value="lamp">Turn On Lamp</option>
+                    <option value="toilet-lid">Lower Toilet Lid</option>
+                    <option value="laptop">Close Laptop</option>
+                    <option value="microwave">Close Microwave</option>
+                  </select>
+                </label>
+                <label>
+                  Method
+                  <select data-supplement-method>
+                    <option value="without-pp-cot-and-aam">w/o PP-CoT &amp; AAM</option>
+                    <option value="without-aam">w/o AAM</option>
+                    <option value="without-pp-cot">w/o PP-CoT</option>
+                    <option value="tonav" selected>TONAV (Ours)</option>
+                  </select>
+                </label>
+              </div>
+              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-ii/drawer/tonav.jpg" src="static/videos/supplement/table-ii/drawer/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+              <p class="supplement-video-note">Video selections follow the supplied filenames. Some on-screen success counters and the two laptop ablation labels differ from Table II.</p>
+            </div>
+          </article>
+
+          <article class="media-card supplement-study" aria-labelledby="supplement-table-iv-title">
+            <div class="supplement-results">
+              <h3 class="supplement-study-title" id="supplement-table-iv-title">Table IV — Controller ablation</h3>
+              <figure class="supplement-figure">
+                <div class="supplement-figure-scroll" tabindex="0" role="region" aria-label="Scrollable image of Table IV">
+                  <div class="supplement-figure-crop" style="--source-width: 949; --crop-x: 26; --crop-y: 435; --crop-width: 895; --crop-height: 189">
+                    <img src="static/images/supplement/table-iv.jpg" alt="" width="949" height="626" loading="lazy">
+                  </div>
+                </div>
+                <figcaption>
+                  <p id="supplement-table-iv-note">All controllers use the same trained TONAV policy and position gain (<var>K<sub>p</sub></var> = 8). Each configuration was evaluated over 10 independent Close Drawer trials with Wilson 95% confidence intervals. RMS jerk is computed from the follower shoulder joint (J2) position and reported as mean ± standard deviation. Lower values indicate smoother motion.</p>
+                  <a class="supplement-figure-link" href="static/images/supplement/table-iv.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Table IV image">Full-size table <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <div class="supplement-table-data">
+                <table aria-labelledby="supplement-table-iv-title" aria-describedby="supplement-table-iv-note">
+                  <colgroup span="3"></colgroup>
+                  <colgroup span="3"></colgroup>
+                  <colgroup span="3"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowspan="2">Controller</th>
+                      <th scope="col" rowspan="2"><var>K<sub>p</sub></var></th>
+                      <th scope="col" rowspan="2"><var>K<sub>d</sub></var></th>
+                      <th scope="colgroup" colspan="3">Control Signals</th>
+                      <th scope="colgroup" colspan="3">Close Drawer</th>
+                    </tr>
+                    <tr>
+                      <th scope="col"><abbr title="Position">Pos.</abbr></th>
+                      <th scope="col"><abbr title="Velocity">Vel.</abbr></th>
+                      <th scope="col">Damping</th>
+                      <th scope="col"><abbr title="Success rate">SR</abbr></th>
+                      <th scope="col">95% CI (%)</th>
+                      <th scope="col">J2 RMS Jerk (rad/s<sup>3</sup>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Position-only</th>
+                      <td>8</td>
+                      <td>0</td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>2/10</td>
+                      <td>[5.7, 51.0]</td>
+                      <td>30.79 ± 6.47</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Position + Damping</th>
+                      <td>8</td>
+                      <td>0.1</td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>3/10</td>
+                      <td>[10.8, 60.3]</td>
+                      <td>22.07 ± 3.61</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">TONAV (Ours)</th>
+                      <td>8</td>
+                      <td>0.1</td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>7/10</td>
+                      <td>[39.7, 89.2]</td>
+                      <td>16.30 ± 1.95</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="supplement-video-panel" data-supplement-video="table-iv" role="group" aria-label="Table IV experiment video">
+              <p class="supplement-video-heading">Experiment video</p>
+              <div class="supplement-video-controls" hidden>
+                <label>
+                  Controller
+                  <select data-supplement-method>
+                    <option value="position-only">Position-only</option>
+                    <option value="position-damping">Position + Damping</option>
+                    <option value="tonav" selected>TONAV (Ours)</option>
+                  </select>
+                </label>
+              </div>
+              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-iv/tonav.jpg" src="static/videos/supplement/table-iv/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+            </div>
+          </article>
+
+          <article class="media-card supplement-study" aria-labelledby="supplement-table-v-title">
+            <div class="supplement-results">
+              <h3 class="supplement-study-title" id="supplement-table-v-title">Table V — Learning objectives and smoothing</h3>
+              <figure class="supplement-figure">
+                <div class="supplement-figure-scroll" tabindex="0" role="region" aria-label="Scrollable image of Table V">
+                  <div class="supplement-figure-crop" style="--source-width: 1130; --crop-x: 33; --crop-y: 464; --crop-width: 1073; --crop-height: 265">
+                    <img src="static/images/supplement/table-v.jpg" alt="" width="1130" height="734" loading="lazy">
+                  </div>
+                </div>
+                <figcaption>
+                  <p id="supplement-table-v-note">All configurations use the same demonstrations and matched training and runtime controller settings. Smoothed ACT and TONAV use inter-chunk interpolation and real-time chunking (RTC) without adding loss terms for smoothing. Results are based on 10 independent trials. Success rates have 95% confidence intervals, and J2 RMS jerk is reported as mean ± standard deviation.</p>
+                  <a class="supplement-figure-link" href="static/images/supplement/table-v.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Table V image">Full-size table <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <div class="supplement-table-data">
+                <table aria-labelledby="supplement-table-v-title" aria-describedby="supplement-table-v-note">
+                  <colgroup span="1"></colgroup>
+                  <colgroup span="3"></colgroup>
+                  <colgroup span="1"></colgroup>
+                  <colgroup span="3"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowspan="2">Method</th>
+                      <th scope="colgroup" colspan="3">Learning Objectives</th>
+                      <th scope="col" rowspan="2">Smoothing</th>
+                      <th scope="colgroup" colspan="3">Close Drawer</th>
+                    </tr>
+                    <tr>
+                      <th scope="col"><var>L<sub>pos</sub></var></th>
+                      <th scope="col"><var>L<sub>vel</sub></var></th>
+                      <th scope="col"><var>L<sub>con</sub></var></th>
+                      <th scope="col"><abbr title="Success rate">SR</abbr></th>
+                      <th scope="col">95% CI</th>
+                      <th scope="col">J2 RMS Jerk (rad/s<sup>3</sup>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Position-only Loss</th>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Omitted">×</span></td>
+                      <td><span role="img" aria-label="Omitted">×</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>1/10</td>
+                      <td>[1.79%, 40.42%]</td>
+                      <td>18.80 ± 0.96</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Smoothed ACT</th>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Omitted">×</span></td>
+                      <td><span role="img" aria-label="Omitted">×</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>3/10</td>
+                      <td>[10.78%, 60.32%]</td>
+                      <td>16.81 ± 1.21</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Position + Velocity Loss</th>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Omitted">×</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>5/10</td>
+                      <td>[23.66%, 76.34%]</td>
+                      <td>16.44 ± 1.10</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">w/o Smoothing</th>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Disabled">×</span></td>
+                      <td>6/10</td>
+                      <td>[31.27%, 83.18%]</td>
+                      <td>16.21 ± 1.27</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">TONAV (Ours)</th>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Included">✓</span></td>
+                      <td><span role="img" aria-label="Enabled">✓</span></td>
+                      <td>8/10</td>
+                      <td>[49.02%, 94.33%]</td>
+                      <td>16.78 ± 1.18</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="supplement-video-panel" data-supplement-video="table-v" role="group" aria-label="Table V experiment video">
+              <p class="supplement-video-heading">Experiment video</p>
+              <div class="supplement-video-controls" hidden>
+                <label>
+                  Method
+                  <select data-supplement-method>
+                    <option value="position-only-loss">Position-only Loss</option>
+                    <option value="smoothed-act">Smoothed ACT</option>
+                    <option value="position-velocity-loss">Position + Velocity Loss</option>
+                    <option value="without-smoothing">w/o Smoothing</option>
+                    <option value="tonav" selected>TONAV (Ours)</option>
+                  </select>
+                </label>
+              </div>
+              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-v/tonav.jpg" src="static/videos/supplement/table-v/tonav.mp4" aria-label="Close Drawer — TONAV (Ours)"></video>
+            </div>
+          </article>
+
+          <article class="media-card supplement-study" aria-labelledby="supplement-table-vii-title">
+            <div class="supplement-results">
+              <h3 class="supplement-study-title" id="supplement-table-vii-title">Table VII — Independent end-to-end comparison</h3>
+              <figure class="supplement-figure">
+                <div class="supplement-figure-scroll" tabindex="0" role="region" aria-label="Scrollable image of Table VII">
+                  <div class="supplement-figure-crop" style="--source-width: 1443; --crop-x: 38; --crop-y: 579; --crop-width: 1377; --crop-height: 324; --image-min-width: 660px">
+                    <img src="static/images/supplement/table-vii.jpg" alt="" width="1443" height="930" loading="lazy">
+                  </div>
+                </div>
+                <figcaption>
+                  <p id="supplement-table-vii-note">For 10 trials per task, each method independently runs the full pipeline using TONAV navigation from the initial base pose. Nav. SR measures navigation success, Cond. Manip. SR measures manipulation success among trials with successful navigation, and E2E SR measures success across the full pipeline. Overall rates include 95% confidence intervals.</p>
+                  <a class="supplement-figure-link" href="static/images/supplement/table-vii.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Table VII image">Full-size table <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <div class="supplement-table-data">
+                <table aria-labelledby="supplement-table-vii-title" aria-describedby="supplement-table-vii-note">
+                  <colgroup span="2"></colgroup>
+                  <colgroup span="5"></colgroup>
+                  <colgroup span="2"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowspan="2">Method</th>
+                      <th scope="col" rowspan="2">Metric</th>
+                      <th scope="colgroup" colspan="5">Task Success Rates</th>
+                      <th scope="colgroup" colspan="2">Overall</th>
+                    </tr>
+                    <tr>
+                      <th scope="col">Close Drawer</th>
+                      <th scope="col">Turn On Lamp</th>
+                      <th scope="col">Lower Toilet Lid</th>
+                      <th scope="col">Close Laptop</th>
+                      <th scope="col">Close Microwave</th>
+                      <th scope="col"><abbr title="Success rate">SR</abbr></th>
+                      <th scope="col">95% CI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="rowgroup" rowspan="3">ACT [28]</th>
+                      <th scope="row">Nav. SR</th>
+                      <td>7/10</td>
+                      <td>6/10</td>
+                      <td>8/10</td>
+                      <td>6/10</td>
+                      <td>5/10</td>
+                      <td>64.00%</td>
+                      <td>[50.14%, 75.86%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cond. Manip. SR</th>
+                      <td>4/7</td>
+                      <td>3/6</td>
+                      <td>2/8</td>
+                      <td>3/6</td>
+                      <td>1/5</td>
+                      <td>40.63%</td>
+                      <td>[25.52%, 57.74%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">E2E SR</th>
+                      <td>4/10</td>
+                      <td>3/10</td>
+                      <td>2/10</td>
+                      <td>3/10</td>
+                      <td>1/10</td>
+                      <td>26.00%</td>
+                      <td>[15.87%, 39.55%]</td>
+                    </tr>
+                  </tbody>
+                  <tbody>
+                    <tr>
+                      <th scope="rowgroup" rowspan="3">DP [29]</th>
+                      <th scope="row">Nav. SR</th>
+                      <td>7/10</td>
+                      <td>6/10</td>
+                      <td>7/10</td>
+                      <td>6/10</td>
+                      <td>5/10</td>
+                      <td>62.00%</td>
+                      <td>[48.15%, 74.14%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cond. Manip. SR</th>
+                      <td>4/7</td>
+                      <td>2/6</td>
+                      <td>2/7</td>
+                      <td>2/6</td>
+                      <td>0/5</td>
+                      <td>32.26%</td>
+                      <td>[18.57%, 49.86%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">E2E SR</th>
+                      <td>4/10</td>
+                      <td>2/10</td>
+                      <td>2/10</td>
+                      <td>2/10</td>
+                      <td>0/10</td>
+                      <td>20.00%</td>
+                      <td>[11.24%, 33.04%]</td>
+                    </tr>
+                  </tbody>
+                  <tbody>
+                    <tr>
+                      <th scope="rowgroup" rowspan="3"><strong>TONAV (Ours)</strong></th>
+                      <th scope="row">Nav. SR</th>
+                      <td>7/10</td>
+                      <td>6/10</td>
+                      <td>7/10</td>
+                      <td>6/10</td>
+                      <td>7/10</td>
+                      <td>66.00%</td>
+                      <td>[52.15%, 77.56%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cond. Manip. SR</th>
+                      <td>6/7</td>
+                      <td>4/6</td>
+                      <td>6/7</td>
+                      <td>4/6</td>
+                      <td>4/7</td>
+                      <td>72.73%</td>
+                      <td>[55.78%, 84.93%]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">E2E SR</th>
+                      <td>6/10</td>
+                      <td>4/10</td>
+                      <td>6/10</td>
+                      <td>4/10</td>
+                      <td>4/10</td>
+                      <td>48.00%</td>
+                      <td>[34.80%, 61.49%]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="supplement-video-panel" data-supplement-video="table-vii" role="group" aria-label="Table VII experiment video">
+              <p class="supplement-video-heading">Experiment video</p>
+              <div class="supplement-video-controls" hidden>
+                <label>
+                  Task
+                  <select data-supplement-task>
+                    <option value="laptop" selected>Close Laptop</option>
+                    <option value="microwave">Close Microwave</option>
+                  </select>
+                </label>
+                <label>
+                  Method
+                  <select data-supplement-method>
+                    <option value="act">ACT</option>
+                    <option value="dp">DP</option>
+                    <option value="tonav" selected>TONAV (Ours)</option>
+                  </select>
+                </label>
+              </div>
+              <video controls muted playsinline preload="none" poster="static/videos/supplement/table-vii/laptop/tonav.jpg" src="static/videos/supplement/table-vii/laptop/tonav.mp4" aria-label="Close Laptop — TONAV (Ours)"></video>
+              <p class="supplement-video-note">Video demonstrations are available for Close Laptop and Close Microwave.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
