@@ -1254,6 +1254,10 @@ h3 {
 }
 
 @media (min-width: 901px) {
+  .supplement-results {
+    align-self: center;
+  }
+
   .supplement-video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1261,6 +1265,19 @@ h3 {
   .supplement-video-grid--two-by-two {
     grid-template-columns: repeat(2, calc((100% - 2 * var(--clip-gap)) / 3));
     justify-content: center;
+  }
+
+  /* Half-column tracks center the last two videos at the standard width. */
+  .supplement-video-grid--center-last-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .supplement-video-grid--center-last-row > .supplement-clip {
+    grid-column: span 2;
+  }
+
+  .supplement-video-grid--center-last-row > .supplement-clip:nth-child(4) {
+    grid-column: 2 / span 2;
   }
 }
 
