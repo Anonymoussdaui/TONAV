@@ -1210,8 +1210,9 @@ h3 {
 }
 
 .supplement-video-grid {
+  --clip-gap: 10px;
   display: grid;
-  gap: 10px;
+  gap: var(--clip-gap);
 }
 
 .supplement-clip {
@@ -1255,6 +1256,11 @@ h3 {
 @media (min-width: 901px) {
   .supplement-video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .supplement-video-grid--two-by-two {
+    grid-template-columns: repeat(2, calc((100% - 2 * var(--clip-gap)) / 3));
+    justify-content: center;
   }
 }
 
