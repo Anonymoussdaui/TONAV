@@ -1252,14 +1252,8 @@ h3 {
   }
 }
 
-@container supplement-video (min-width: 900px) {
-  .supplement-video-grid--wide {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 901px) {
-  #supplement-table-vii .supplement-video-grid {
+  .supplement-video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
