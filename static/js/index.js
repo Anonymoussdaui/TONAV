@@ -325,6 +325,8 @@
       const task = panel.querySelector("[data-supplement-task]");
       const playAll = panel.querySelector("[data-supplement-play-all]");
       const videos = [...panel.querySelectorAll("video[data-supplement-clip]")];
+      const assetVersion = panel.dataset.supplementAssetVersion;
+      const assetQuery = assetVersion ? `?v=${assetVersion}` : "";
 
       function isPlaying() {
         return videos.some((video) => !video.paused && !video.ended);
@@ -345,10 +347,10 @@
 
         videos.forEach((video) => {
           const clipPath = `${directory}/${video.dataset.supplementClip}`;
-          const source = `${clipPath}.mp4`;
+          const source = `${clipPath}.mp4${assetQuery}`;
           const methodLabel = video.closest("figure").querySelector("figcaption").textContent.trim();
           if (video.getAttribute("src") !== source) {
-            video.poster = `${clipPath}.jpg`;
+            video.poster = `${clipPath}.jpg${assetQuery}`;
             video.src = source;
           }
           video.setAttribute("aria-label", `${taskLabel} — ${methodLabel}`);
