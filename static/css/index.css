@@ -1116,8 +1116,7 @@ h3 {
   clip-path: inset(50%);
 }
 
-.supplement-figure figcaption,
-.supplement-video-note {
+.supplement-figure figcaption {
   color: var(--muted);
   font-size: 0.81rem;
   line-height: 1.45;
